@@ -1,0 +1,6 @@
+{
+  "name": "secureli",
+  "description": "Data security for growing teams — map sensitive data across Google Drive, AWS, Slack, and GitHub, understand why findings are flagged, and fix exposure in one click.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
