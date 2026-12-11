@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Metallic Platinum & Titanium Palette inspired by the 3D Silver Hexagonal S Logo */
+  --color-accent: #E2E8F0;
+  --color-on-accent: #050608;
+  --color-platinum: #F8FAFC;
+  --color-steel: #94A3B8;
+  --color-warning: #F5B14C;
+  --color-on-warning: #2B1800;
+  --color-danger: #FF6B6B;
+  --color-on-danger: #2E0505;
+  --color-success: #34D399;
+
+  --color-light-background: #F4F6FA;
+  --color-light-on-background: #0A0D14;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #0A0D14;
+  --color-light-surface-elevated: #EAEFF6;
+  --color-light-on-surface-elevated: #0A0D14;
+  --color-light-muted: #525D73;
+  --color-light-border: #D2DAE6;
+  --color-light-primary: #0F172A;
+  --color-light-on-primary: #FFFFFF;
+
+  --color-dark-background: #050608;
+  --color-dark-on-background: #F1F5F9;
+  --color-dark-surface: #0B0D13;
+  --color-dark-on-surface: #F1F5F9;
+  --color-dark-surface-elevated: #121620;
+  --color-dark-on-surface-elevated: #F8FAFC;
+  --color-dark-muted: #8E98AB;
+  --color-dark-border: #1E2432;
+  --color-dark-primary: #F1F5F9;
+  --color-dark-on-primary: #050608;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 14px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Obsidian Platinum Atmospheric Backdrop */
+.hero-grain {
+  background-image:
+    radial-gradient(ellipse 68% 48% at 50% -6%, rgba(226, 232, 240, 0.14), transparent 72%),
+    radial-gradient(ellipse 40% 35% at 85% 20%, rgba(148, 163, 184, 0.08), transparent 70%);
+}
+
+html:not(.dark) .hero-grain {
+  background-image:
+    radial-gradient(ellipse 68% 48% at 50% -6%, rgba(15, 23, 42, 0.07), transparent 72%),
+    radial-gradient(ellipse 40% 35% at 85% 20%, rgba(100, 116, 139, 0.06), transparent 70%);
+}
+
+/* Subtle engineering blueprint grid */
+.cyber-grid {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(226, 232, 240, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.04) 1px, transparent 1px);
+}
+
+html:not(.dark) .cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+/* Platinum metallic headline gradient */
+.platinum-text {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 45%, #94A3B8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html:not(.dark) .platinum-text {
+  background: linear-gradient(135deg, #050608 0%, #1E293B 55%, #475569 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Specular metallic hairline card sheen */
+.metallic-surface {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 18px 40px -24px rgba(0, 0, 0, 0.75);
+}
+
+html:not(.dark) .metallic-surface {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 16px 36px -22px rgba(15, 23, 42, 0.14);
+}
+
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.orbit-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-slow 44s linear infinite;
+}
+
+.ticker-track {
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.sheen-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.sheen-hover:hover::after {
+  animation: sheen-sweep 0.85s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .ticker-track,
+  .sheen-hover:hover::after {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.text-display-xl {
+  font-size: clamp(2.25rem, 4.8vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  font-weight: 600;
+}
+
+.text-headline-lg {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.text-headline-md {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.28;
+  letter-spacing: -0.018em;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 1.125rem;
+  line-height: 1.44;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.56;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.text-label-md {
+  font-size: 0.8125rem;
+  line-height: 1.38;
+  letter-spacing: 0.008em;
+  font-weight: 500;
+}
+
+.text-mono-sm {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 500;
+}

@@ -1,0 +1,98 @@
+# Secureli: overview and complete feature list
+
+## Overview: what we're building
+
+**Secureli** is an AI security engineer for a company's private data. The customer connects their cloud and SaaS systems and chooses what to protect. Secureli then does four things, in order:
+
+1. **Reads** the chosen data safely (read-only access, nothing else is touched).
+2. **Understands** what it is by meaning, not just by pattern (PII, health data, financial terms, credentials).
+3. **Tracks** where it stays and where it goes (inventory, permissions, copies, lineage).
+4. **Protects** it by explaining risks as short stories and fixing them, ideally in one click.
+
+**The promise:** "Find every sensitive file, see who can reach it and where it has been, and fix risky exposure in one click."
+
+**How it's built:** a control plane (web app, API, auth, dashboard) kept separate from a data plane (connectors, queue, classification, fingerprinting, lineage). It starts as a modular monolith plus workers on Postgres, Redis, S3, and a queue. Security, tenant isolation, and audit logging are built from day one. Phase 1 is a 12-week MVP; eBPF, the knowledge graph, and predictive analysis come later.
+
+## All features in one list
+
+
+### READ
+1. Connector framework with a common interface (P1)
+2. AWS S3 connector, read-only IAM role (P1)
+3. Google Workspace connector: Drive and Gmail metadata, read-only OAuth (P1)
+4. Selective scope picker: choose folders, buckets, drives; the rest is ignored (P1)
+5. File-to-text extraction: PDF, DOCX, XLSX, CSV, logs, emails (P1)
+6. OCR for images and scanned files (P2)
+7. Change detection via webhooks, with scheduled scan fallback (P1)
+8. Rate limiting, retries, resumable scans (P1)
+9. Microsoft 365, Slack, Azure Blob, GCP Storage, GitHub, Notion, Jira connectors (P2)
+10. Snowflake, Databricks, other databases (P2-P3)
+
+### UNDERSTAND
+11. Regex and checksum detectors: cards, national IDs, API keys (P1)
+12. Semantic classification: embeddings plus LLM for ambiguous cases (P1)
+13. Data categories: PII, PHI, financial, credentials, source code, legal (P1)
+14. Confidence score and one-line explanation per label (P1)
+15. Contextual awareness to cut false positives (P1)
+16. Nearest-neighbor similarity search (P1-P2)
+17. Feedback loop: mark false positive or correct (P1)
+18. Evaluation harness: labeled test set, precision and recall per release (P1)
+19. Custom data types defined by the customer (P2)
+20. Entity modeling: link people, accounts, projects across files (P2)
+
+### TRACK
+21. Sensitive data inventory: asset, location, label, owner (P1)
+22. Permission and exposure mapping: public links, external shares, over-permissioned users (P1)
+23. Data fingerprinting: exact hash, SimHash, embeddings (P1)
+24. Duplicate and copy detection (P1)
+25. Lineage from platform audit logs (P1)
+26. Lineage graph view: source, copies, current location, who and when (P1)
+27. Stale and orphaned sensitive data report (P2)
+28. Transformation detection: copied, renamed, masked, embedded (P2)
+29. eBPF Linux endpoint agent (P2)
+30. Windows and macOS endpoint agents (P3)
+31. Network and email egress tracking (P3)
+
+### PROTECT
+32. Policy engine, basic rules (P1); advanced and automated policies (P3)
+33. Rule-based risk detection: public link, external share, bulk download, first-time access, off-hours (P1)
+34. Story alerts: who, what, when, where, lineage path, why it matters, recommended fix (P1)
+35. Alert triage: severity, status, assignment, snooze, suppress (P1)
+36. One-click remediation with approval: revoke link, remove share, quarantine (P1-P2)
+37. Auto-remediation, opt-in per policy, logged and reversible (P2)
+38. Notifications: email and Slack (P1); Teams, webhook, PagerDuty (P2)
+39. Identity resolution for humans, service accounts, AI agents (P2)
+40. Behavioral baselines and anomaly detection (P2)
+41. Knowledge graph of identities, roles, data, systems, actions (P2)
+42. Insider-risk and exfiltration-staging detection (P2-P3)
+43. AI model and agent overreach detection (P3)
+44. Predictive risk scoring, once real behavioral data exists (P3)
+
+### PRODUCT EXPERIENCE
+45. Onboarding flow: connect, pick scope, first results in under 10 minutes (P1)
+46. Dashboard: protected assets, risk summary, top exposures, trends (P1)
+47. Asset detail page: labels, permissions, copies, history (P1)
+48. Investigation view: alert to full story to lineage graph (P1-P2)
+49. Search and filters across assets and alerts (P1)
+50. Compliance reports and exports: GDPR, HIPAA, SOC 2, PCI (P2)
+51. Scheduled and executive reports (P2)
+52. Public REST API and webhooks (P2)
+53. SIEM integrations: Splunk, Sentinel, Datadog (P2)
+54. Ticketing integrations: Jira, ServiceNow (P2-P3)
+
+### PLATFORM AND SECURITY FOUNDATION
+55. Authentication with MFA and SSO (SAML/OIDC) (P1)
+56. Multi-tenancy with Row-Level Security and per-tenant encryption keys (P1)
+57. Role-based access control: admin, analyst, read-only, auditor (P1)
+58. Immutable audit log of all user and system actions (P1)
+59. Secrets management for connector credentials (P1)
+60. Encryption in transit and at rest (P1)
+61. Prompt-injection defenses for scanned content (P1)
+62. Data retention, deletion controls, tenant data export (P1-P2)
+63. Billing, plans, usage metering (P1-P2)
+64. Admin console with consent-based support access (P2)
+65. Observability: logs, metrics, traces, uptime alerts (P1)
+66. Backups, restore drills, disaster recovery (P1)
+67. SOC 2 readiness, pen testing, vulnerability management (P1 start, ongoing)
+68. Data residency and region choice (P3)
+
